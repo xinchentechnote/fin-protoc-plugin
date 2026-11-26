@@ -1,26 +1,78 @@
 <idea-plugin>
     <id>com.xinchentechnote.packetdsl</id>
-    <name>Packet DSL Support</name>
+    <name>FinProto - PacketDSL Support</name>
     <vendor email="283235702@qq.com">xinchen</vendor>
-    <version>0.1.0</version>
-    <description>A simple Hello World plugin</description>
+    <version>0.2.0</version>
+    <description><![CDATA[
+        financial binary proto dsl plugin for JetBrains IDEs.
+        语法高亮 · 语义诊断 · 补全 · 跳转定义 · 查找引用 · 重命名 · 格式化 · 结构大纲 · fin-protoc 编译集成。
+        与 fin-proto-vscode 扩展共用同一份 PacketDsl.g4 语法与校验语义。
+    ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <actions>
-        <action id="HelloWorldAction"
-                class="com.xinchentechnote.protoc.HelloWorldAction"
-                text="Say Hello"
-                description="Shows Hello World message">
-            <add-to-group group-id="ToolsMenu" anchor="last"/>
-        </action>
-    </actions>
-
     <extensions defaultExtensionNs="com.intellij">
-        <!-- 文件类型 -->
-        <fileType implementationClass="com.xinchentechnote.packetdsl.PacketDslFile" name=""/>
-        <!-- ParserDefinition -->
+        <!-- 文件类型: .pdsl / .dsl -->
+        <fileType name="Packet DSL"
+                  implementationClass="com.xinchentechnote.packetdsl.PacketDslFileType"
+                  fieldName="INSTANCE"
+                  language="PacketDsl"
+                  extensions="pdsl;dsl"/>
+
         <lang.parserDefinition language="PacketDsl"
-                               implementationClass="com.xinchentechnote.packetdsl.PacketDslParserDefinition"/>
+                               implementationClass="com.xinchentechnote.packetdsl.psi.PacketDslParserDefinition"/>
+        <lang.syntaxHighlighterFactory language="PacketDsl"
+                                       implementationClass="com.xinchentechnote.packetdsl.highlight.PacketDslSyntaxHighlighterFactory"/>
+        <colorSettingsPage implementation="com.xinchentechnote.packetdsl.highlight.PacketDslColorSettingsPage"/>
+        <lang.braceMatcher language="PacketDsl"
+                           implementationClass="com.xinchentechnote.packetdsl.editor.PacketDslPairedBraceMatcher"/>
+        <lang.commenter language="PacketDsl"
+                        implementationClass="com.xinchentechnote.packetdsl.editor.PacketDslCommenter"/>
+        <lang.foldingBuilder language="PacketDsl"
+                             implementationClass="com.xinchentechnote.packetdsl.editor.PacketDslFoldingBuilder"/>
+        <lang.findUsagesProvider language="PacketDsl"
+                                 implementationClass="com.xinchentechnote.packetdsl.navigation.PacketDslFindUsagesProvider"/>
+        <lang.psiStructureViewFactory language="PacketDsl"
+                                      implementationClass="com.xinchentechnote.packetdsl.structure.PacketDslStructureViewFactory"/>
+
+        <!-- 语法 + 语义诊断 -->
+        <externalAnnotator language="PacketDsl"
+                           implementationClass="com.xinchentechnote.packetdsl.annotator.PacketDslAnnotator"/>
+
+        <completion.contributor language="PacketDsl"
+                                implementationClass="com.xinchentechnote.packetdsl.completion.PacketDslCompletionContributor"/>
+        <psi.referenceContributor language="PacketDsl"
+                                  implementation="com.xinchentechnote.packetdsl.navigation.PacketDslReferenceContributor"/>
+        <gotoDeclarationHandler implementation="com.xinchentechnote.packetdsl.navigation.PacketDslGotoDeclarationHandler"/>
+        <gotoSymbolContributor implementation="com.xinchentechnote.packetdsl.navigation.PacketDslGotoSymbolContributor"/>
+
+        <!-- Reformat Code 格式化集成 -->
+        <externalFormatProcessor implementation="com.xinchentechnote.packetdsl.format.PacketDslExternalFormatProcessor"/>
+
+        <!-- 编译器设置 + 控制台 -->
+        <applicationService serviceImplementation="com.xinchentechnote.packetdsl.compile.FinProtocSettings"/>
+        <applicationConfigurable id="finproto.settings"
+                                 displayName="fin-proto"
+                                 instance="com.xinchentechnote.packetdsl.compile.FinProtocConfigurable"/>
+        <toolWindow id="fin-proto"
+                    anchor="bottom"
+                    factoryClass="com.xinchentechnote.packetdsl.compile.FinProtoToolWindowFactory"/>
     </extensions>
+
+    <actions>
+        <group id="finproto.tools"
+               text="fin-proto"
+               description="fin-proto Packet DSL actions"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="finproto.format"
+                    class="com.xinchentechnote.packetdsl.format.FormatPacketDslAction"
+                    text="Format Packet DSL"
+                    description="按 AST 格式化整个 Packet DSL 文件"/>
+            <action id="finproto.compile"
+                    class="com.xinchentechnote.packetdsl.compile.CompilePacketDslAction"
+                    text="Compile Packet DSL"
+                    description="使用 fin-protoc 编译当前 DSL 文件"/>
+        </group>
+    </actions>
 </idea-plugin>

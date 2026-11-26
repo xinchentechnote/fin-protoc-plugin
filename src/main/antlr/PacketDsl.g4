@@ -12,38 +12,60 @@ optionDeclaration: IDENTIFIER '=' value SEMICOLON?;
 
 // Root rule for packet definition
 packetDefinition:
-	ROOT? PACKET IDENTIFIER '{' fieldDefinition* '}';
+	ROOT? PACKET IDENTIFIER '{' fieldDefinitionWithAttribute* '}';
 
 // Field definitions are either identifiers, metadata declarations, or match fields
+fieldDefinitionWithAttribute: fieldAttribute* fieldDefinition;
+
 fieldDefinition:
-	REPEAT? inerObjectDeclaration COMMA	# InerObjectField
-	| REPEAT? metaDataDeclaration		# MetaField
-	| REPEAT? IDENTIFIER COMMA			# ObjectField
-	| lengthFieldDeclaration			# LengthField
-	| checkSumFieldDeclaration			# CheckSumField
-	| matchFieldDeclaration COMMA		# MatchField;
+	REPEAT? inerObjectDeclaration COMMA											# InerObjectField
+	| REPEAT? metaDataDeclaration												# MetaField
+	| REPEAT? ftype = IDENTIFIER (fname = IDENTIFIER)? STRING_LITERAL? COMMA	# ObjectField
+	| lengthFieldDeclaration													# LengthField
+	| checkSumFieldDeclaration													# CheckSumField
+	| matchFieldDeclaration COMMA												# MatchField;
 
 // MetaData rule with declarations inside curly braces
 metaDataDefinition:
-	METADATA IDENTIFIER '{' metaDataDeclaration* '}';
+	METADATA IDENTIFIER '{' (
+		metaDataDeclaration
+		| refMetaDataDeclaration
+	)* '}';
 
 lengthFieldDeclaration:
-	type? name = IDENTIFIER ('@lengthOf(' from = IDENTIFIER ')') STRING_LITERAL? COMMA;
+	type? name = IDENTIFIER lengthOfAttribute STRING_LITERAL? COMMA;
 
 checkSumFieldDeclaration:
-	type? name = IDENTIFIER (
-		'@calculatedFrom(' from = STRING ')'
-	) STRING_LITERAL? COMMA;
+	type? name = IDENTIFIER calculatedFromAttribute STRING_LITERAL? COMMA;
+
+fieldAttribute:
+	lengthOfAttribute
+	| calculatedFromAttribute
+	| tagAttribute
+	| paddingAttribute;
+
+calculatedFromAttribute: '@calculatedFrom(' from = STRING ')';
+
+lengthOfAttribute: '@lengthOf(' from = IDENTIFIER ')';
+
+paddingAttribute: PADDING_ATTR '(' padding = PADDING_CHAR ')';
+
+tagAttribute: '@tag(' DIGITS ')';
 
 // Metadata declaration with type and description
 metaDataDeclaration:
-	type? name = IDENTIFIER STRING_LITERAL? COMMA;
+	type name = IDENTIFIER STRING_LITERAL? COMMA;
 
-value: type | STRING | DIGITS;
+refMetaDataDeclaration:
+	typ = IDENTIFIER name = IDENTIFIER STRING_LITERAL? COMMA;
+
+value: type | STRING | DIGITS | PADDING_CHAR | 'true' | 'false';
 
 // Types for fields
-type:
-	IDENTIFIER
+type: basicType | fixedString | dynamicString;
+
+basicType:
+	CHAR
 	| UINT8
 	| UINT16
 	| UINT32
@@ -53,10 +75,9 @@ type:
 	| INT32
 	| INT64
 	| FLOAT32
-	| FLOAT64
-	| 'string'
-	| 'char'
-	| 'char[' DIGITS? ']';
+	| FLOAT64;
+fixedString: 'char[' DIGITS ']' | 'zchar[' DIGITS ']';
+dynamicString: 'string' | 'char[]';
 
 // Match field rule for defining match criteria
 matchFieldDeclaration:
@@ -68,6 +89,7 @@ inerObjectDeclaration: IDENTIFIER ('{' fieldDefinition+ '}');
 
 list: '[' (DIGITS | STRING) (COMMA (DIGITS | STRING))* ']';
 
+CHAR: 'char';
 UINT8: 'uint8' | 'u8';
 UINT16: 'uint16' | 'u16';
 UINT32: 'uint32' | 'u32';
@@ -85,6 +107,10 @@ FLOAT64: 'float64' | 'f64';
 DIGITS: [0-9]+;
 
 STRING: '"' ( ~["\\\r\n] | '\\' .)* '"';
+
+PADDING_ATTR: '@' ('left' | 'right') 'Pad';
+
+PADDING_CHAR: '\'' ('0' | ' ') '\'';
 
 // Root and Packet keywords
 ROOT: 'root';

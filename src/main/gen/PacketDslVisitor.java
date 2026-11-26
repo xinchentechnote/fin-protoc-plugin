@@ -35,6 +35,12 @@ public interface PacketDslVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitPacketDefinition(PacketDslParser.PacketDefinitionContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#fieldDefinitionWithAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFieldDefinitionWithAttribute(PacketDslParser.FieldDefinitionWithAttributeContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code InerObjectField}
 	 * labeled alternative in {@link PacketDslParser#fieldDefinition}.
 	 * @param ctx the parse tree
@@ -95,11 +101,47 @@ public interface PacketDslVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCheckSumFieldDeclaration(PacketDslParser.CheckSumFieldDeclarationContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#fieldAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFieldAttribute(PacketDslParser.FieldAttributeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#calculatedFromAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCalculatedFromAttribute(PacketDslParser.CalculatedFromAttributeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#lengthOfAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLengthOfAttribute(PacketDslParser.LengthOfAttributeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#paddingAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPaddingAttribute(PacketDslParser.PaddingAttributeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#tagAttribute}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTagAttribute(PacketDslParser.TagAttributeContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PacketDslParser#metaDataDeclaration}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitMetaDataDeclaration(PacketDslParser.MetaDataDeclarationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#refMetaDataDeclaration}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRefMetaDataDeclaration(PacketDslParser.RefMetaDataDeclarationContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link PacketDslParser#value}.
 	 * @param ctx the parse tree
@@ -112,6 +154,24 @@ public interface PacketDslVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitType(PacketDslParser.TypeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#basicType}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitBasicType(PacketDslParser.BasicTypeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#fixedString}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFixedString(PacketDslParser.FixedStringContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PacketDslParser#dynamicString}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDynamicString(PacketDslParser.DynamicStringContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link PacketDslParser#matchFieldDeclaration}.
 	 * @param ctx the parse tree

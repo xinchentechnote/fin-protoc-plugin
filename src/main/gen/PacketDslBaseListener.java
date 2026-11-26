@@ -65,6 +65,18 @@ public class PacketDslBaseListener implements PacketDslListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterFieldDefinitionWithAttribute(PacketDslParser.FieldDefinitionWithAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFieldDefinitionWithAttribute(PacketDslParser.FieldDefinitionWithAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterInerObjectField(PacketDslParser.InerObjectFieldContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -173,6 +185,66 @@ public class PacketDslBaseListener implements PacketDslListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterFieldAttribute(PacketDslParser.FieldAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFieldAttribute(PacketDslParser.FieldAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterCalculatedFromAttribute(PacketDslParser.CalculatedFromAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitCalculatedFromAttribute(PacketDslParser.CalculatedFromAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLengthOfAttribute(PacketDslParser.LengthOfAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLengthOfAttribute(PacketDslParser.LengthOfAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterPaddingAttribute(PacketDslParser.PaddingAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitPaddingAttribute(PacketDslParser.PaddingAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterTagAttribute(PacketDslParser.TagAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitTagAttribute(PacketDslParser.TagAttributeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterMetaDataDeclaration(PacketDslParser.MetaDataDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -180,6 +252,18 @@ public class PacketDslBaseListener implements PacketDslListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitMetaDataDeclaration(PacketDslParser.MetaDataDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterRefMetaDataDeclaration(PacketDslParser.RefMetaDataDeclarationContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitRefMetaDataDeclaration(PacketDslParser.RefMetaDataDeclarationContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -204,6 +288,42 @@ public class PacketDslBaseListener implements PacketDslListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitType(PacketDslParser.TypeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterBasicType(PacketDslParser.BasicTypeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitBasicType(PacketDslParser.BasicTypeContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterFixedString(PacketDslParser.FixedStringContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitFixedString(PacketDslParser.FixedStringContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterDynamicString(PacketDslParser.DynamicStringContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitDynamicString(PacketDslParser.DynamicStringContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

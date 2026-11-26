@@ -21,6 +21,7 @@ repositories {
 dependencies {
     antlr("org.antlr:antlr4:4.13.1") // ✅ ANTLR runtime + generator
     implementation("org.antlr:antlr4-runtime:4.13.1")
+    testImplementation("junit:junit:4.13.2")
     intellijPlatform {
         create("IC", "2025.1")
         testFramework(org.jetbrains.intellij.platform.gradle.TestFrameworkType.Platform)
@@ -36,7 +37,7 @@ intellijPlatform {
         }
 
         changeNotes = """
-            Initial version
+            完善 PacketDSL 语言支持: 语法高亮、语义诊断、补全、导航、重构、格式化、结构大纲与 fin-protoc 编译集成。
         """.trimIndent()
     }
 }
