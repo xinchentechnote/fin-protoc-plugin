@@ -41,8 +41,8 @@
 
         <completion.contributor language="PacketDsl"
                                 implementationClass="com.xinchentechnote.packetdsl.completion.PacketDslCompletionContributor"/>
-        <psi.referenceContributor language="PacketDsl"
-                                  implementation="com.xinchentechnote.packetdsl.navigation.PacketDslReferenceContributor"/>
+        <!-- 引用查找: 基于核心模型的 ReferencesSearch 查询器(供查找用法/高亮/重命名) -->
+        <referencesSearch implementation="com.xinchentechnote.packetdsl.navigation.PacketDslReferencesSearcher"/>
         <gotoDeclarationHandler implementation="com.xinchentechnote.packetdsl.navigation.PacketDslGotoDeclarationHandler"/>
         <gotoSymbolContributor implementation="com.xinchentechnote.packetdsl.navigation.PacketDslGotoSymbolContributor"/>
 
